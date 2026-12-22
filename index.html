@@ -5,94 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adopt a Mom This Christmas</title>
 <style>
-  :root { --red:#9e2b32; --green:#1f4d3a; --cream:#fbf6ee; --ink:#2b2523; --gold:#c9a24b; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--cream); color:var(--ink); line-height:1.6; padding-bottom:110px; /* keeps chat button off the text */ }
-  h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.25; }
-  header { background:var(--green); color:#fff; text-align:center; padding:64px 20px; border-bottom:6px solid var(--gold); }
-  header h1 { font-size:clamp(2rem,6vw,3.2rem); margin-bottom:14px; }
-  header p { max-width:620px; margin:0 auto; font-size:1.15rem; }
-  main { max-width:860px; margin:0 auto; padding:0 20px; }
-  section { margin-top:48px; }
-  h2 { color:var(--red); text-align:center; font-size:1.7rem; margin-bottom:20px; }
-  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
-  .card { background:#fff; border-radius:14px; padding:24px; box-shadow:0 3px 14px rgba(0,0,0,.08); border-top:5px solid var(--red); }
-  .card.adopt { border-top-color:var(--green); }
-  .card h3 { margin-bottom:8px; }
-  .say { display:inline-block; margin-top:14px; padding:6px 14px; border-radius:20px; background:var(--cream); font-weight:600; }
-  ol.steps { list-style:none; counter-reset:s; }
-  ol.steps li { counter-increment:s; position:relative; padding:4px 0 18px 54px; }
-  ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; width:36px; height:36px; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
-  .box { background:#fff; border-radius:14px; padding:24px 24px 24px 44px; box-shadow:0 3px 14px rgba(0,0,0,.08); }
-  .cta { background:var(--red); color:#fff; border-radius:14px; padding:30px 22px; text-align:center; }
-  .cta h2 { color:#fff; margin-bottom:8px; }
-  footer { text-align:center; margin-top:40px; padding:0 20px; font-size:.95rem; }
+:root{--red:#9e2b32;--green:#1f4d3a;--cream:#fbf6ee;--ink:#2b2523;--gold:#c9a24b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:110px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 12px}
+nav{position:sticky;top:0;z-index:10;background:var(--green);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:12px;border-bottom:3px solid var(--gold)}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+header{background:var(--green);color:#fff;text-align:center;padding:56px 20px 48px}
+header h1{font-size:clamp(2.1rem,6vw,3.6rem)}
+header p{max-width:600px;margin:0 auto 24px;font-size:1.15rem}
+.btn{display:inline-block;margin:6px;padding:12px 24px;border-radius:30px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--gold);cursor:pointer;font-size:1rem}
+.btn.line{background:transparent;color:#fff}
+.faces{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+.faces svg{width:92px;height:92px;border:3px solid var(--gold);border-radius:50%}
+main{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding-top:64px;scroll-margin-top:40px}
+h2{color:var(--red);text-align:center;font-size:1.9rem}
+.sub{text-align:center;max-width:620px;margin:0 auto 24px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.role{border-top:6px solid var(--red);text-align:center}
+.role.adopt{border-top-color:var(--green)}
+.role .btn{background:var(--red);border-color:var(--red);color:#fff}
+.role.adopt .btn{background:var(--green);border-color:var(--green)}
+.icon{font-size:2rem}
+.card h3{font-size:1.15rem}
+.card p{margin:0 0 8px}
+.map{max-width:640px;margin:0 auto}
+.map svg{width:100%;height:auto}
+ol{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));list-style:none;padding:0;counter-reset:s}
+ol li{counter-increment:s}
+ol li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
+details{background:#fff;border-radius:12px;padding:14px 20px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+summary{font-weight:700;cursor:pointer}
+.cta{margin-top:64px;background:var(--red);color:#fff;border-radius:18px;padding:36px 22px;text-align:center}
+.cta h2{color:#fff}
+footer{text-align:center;padding:40px 20px 0;font-size:.95rem}
+#copied{min-height:1.6em;font-weight:700;text-align:center;margin-top:12px}
 </style>
 </head>
 <body>
+<nav><a href="#join">Join</a><a href="#map">Across the US</a><a href="#how">How it works</a><a href="#why">Why we ask</a><a href="#faq">Questions</a></nav>
 
 <header>
   <h1>Adopt a Mom This Christmas</h1>
   <p>Moms give their all at Christmas and are used to getting nothing in return. Let's change that.</p>
+  <a class="btn" href="#join">Get started</a><a class="btn line" href="#why">What we ask and why</a>
+  <div class="faces"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3df"/><circle cx="30" cy="28" r="13" fill="#1f1612"/><circle cx="42" cy="19" r="13" fill="#1f1612"/><circle cx="58" cy="19" r="13" fill="#1f1612"/><circle cx="70" cy="28" r="13" fill="#1f1612"/><circle cx="75" cy="42" r="13" fill="#1f1612"/><circle cx="25" cy="42" r="13" fill="#1f1612"/><circle cx="27" cy="57" r="13" fill="#1f1612"/><circle cx="73" cy="57" r="13" fill="#1f1612"/>
+<path d="M16 92q6-26 34-26t34 26q-15 9-34 8t-34-8z" fill="#9e2b32"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#8d5a3c"/>
+<ellipse cx="50" cy="45" rx="20" ry="22" fill="#8d5a3c"/><path d="M30 42q0-20 20-20t20 20q-14-2-22-13-5 10-18 13z" fill="#1f1612"/>
+<g fill="none" stroke="#2b2523" stroke-width="2" stroke-linecap="round"><path d="M38 46q3-4 6 0M56 46q3-4 6 0M42 55q8 8 16 0"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3df"/><path d="M18 62C14 22 34 10 50 10s36 12 32 52q-2 16-12 20H30Q20 78 18 62z" fill="#b5622f"/>
+<path d="M16 92q6-26 34-26t34 26q-15 9-34 8t-34-8z" fill="#1f4d3a"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#f0c3a0"/>
+<ellipse cx="50" cy="45" rx="20" ry="22" fill="#f0c3a0"/><path d="M30 42q0-20 20-20t20 20q-14-2-22-13-5 10-18 13z" fill="#b5622f"/>
+<g fill="none" stroke="#2b2523" stroke-width="2" stroke-linecap="round"><path d="M38 46q3-4 6 0M56 46q3-4 6 0M42 55q8 8 16 0"/></g><g fill="none" stroke="#2b2523" stroke-width="1.6"><circle cx="41" cy="45" r="7"/><circle cx="59" cy="45" r="7"/><path d="M48 45h4"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3df"/><circle cx="50" cy="13" r="11" fill="#5a3427"/><ellipse cx="50" cy="42" rx="28" ry="28" fill="#5a3427"/>
+<path d="M16 92q6-26 34-26t34 26q-15 9-34 8t-34-8z" fill="#c9a24b"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#dca07c"/>
+<ellipse cx="50" cy="45" rx="20" ry="22" fill="#dca07c"/><path d="M30 42q0-20 20-20t20 20q-14-2-22-13-5 10-18 13z" fill="#5a3427"/>
+<g fill="none" stroke="#2b2523" stroke-width="2" stroke-linecap="round"><path d="M38 46q3-4 6 0M56 46q3-4 6 0M42 55q8 8 16 0"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3df"/><circle cx="50" cy="13" r="11" fill="#171210"/><ellipse cx="50" cy="42" rx="28" ry="28" fill="#171210"/>
+<path d="M16 92q6-26 34-26t34 26q-15 9-34 8t-34-8z" fill="#2f6b7a"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#6b412c"/>
+<ellipse cx="50" cy="45" rx="20" ry="22" fill="#6b412c"/><path d="M30 42q0-20 20-20t20 20q-14-2-22-13-5 10-18 13z" fill="#171210"/>
+<g fill="none" stroke="#2b2523" stroke-width="2" stroke-linecap="round"><path d="M38 46q3-4 6 0M56 46q3-4 6 0M42 55q8 8 16 0"/></g><g fill="none" stroke="#2b2523" stroke-width="1.6"><circle cx="41" cy="45" r="7"/><circle cx="59" cy="45" r="7"/><path d="M48 45h4"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3df"/><path d="M18 62C14 22 34 10 50 10s36 12 32 52q-2 16-12 20H30Q20 78 18 62z" fill="#2b1d17"/>
+<path d="M16 92q6-26 34-26t34 26q-15 9-34 8t-34-8z" fill="#7a3b69"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#eec19c"/>
+<ellipse cx="50" cy="45" rx="20" ry="22" fill="#eec19c"/><path d="M30 42q0-20 20-20t20 20q-14-2-22-13-5 10-18 13z" fill="#2b1d17"/>
+<g fill="none" stroke="#2b2523" stroke-width="2" stroke-linecap="round"><path d="M38 46q3-4 6 0M56 46q3-4 6 0M42 55q8 8 16 0"/></g></svg><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff3df"/><ellipse cx="50" cy="40" rx="29" ry="29" fill="#a9a5a0"/>
+<path d="M16 92q6-26 34-26t34 26q-15 9-34 8t-34-8z" fill="#9e2b32"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#f3cfb3"/>
+<ellipse cx="50" cy="45" rx="20" ry="22" fill="#f3cfb3"/><path d="M30 42q0-20 20-20t20 20q-14-2-22-13-5 10-18 13z" fill="#a9a5a0"/>
+<g fill="none" stroke="#2b2523" stroke-width="2" stroke-linecap="round"><path d="M38 46q3-4 6 0M56 46q3-4 6 0M42 55q8 8 16 0"/></g><g fill="none" stroke="#2b2523" stroke-width="1.6"><circle cx="41" cy="45" r="7"/><circle cx="59" cy="45" r="7"/><path d="M48 45h4"/></g></svg></div>
 </header>
 
 <main>
-  <section>
-    <h2>Which one are you?</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>I'd like to be adopted</h3>
-        <p>You're a mom who does the planning, wrapping, cooking and remembering. It's your turn to be thought of.</p>
-        <span class="say">Chat: "I want to be adopted"</span>
-      </div>
-      <div class="card adopt">
-        <h3>I'd like to adopt a mom</h3>
-        <p>You want to brighten a mom's season with a card, a small gift, a meal or an act of kindness.</p>
-        <span class="say">Chat: "I want to adopt a mom"</span>
-      </div>
-    </div>
-  </section>
+<section id="join">
+  <h2>Which one are you?</h2>
+  <p class="sub">Choose one to copy your opening line, then paste it into the chat in the bottom-right corner.</p>
+  <div class="grid">
+    <div class="card role"><div class="icon">🎁</div><h3>I'd like to be adopted</h3><p>You do the planning, wrapping, cooking and remembering. It's your turn to be thought of.</p><button type="button" class="btn" data-say="I want to be adopted">I'm a mom</button></div>
+    <div class="card role adopt"><div class="icon">💝</div><h3>I'd like to adopt a mom</h3><p>Brighten a mom's season with a card, a small gift, a meal or an act of kindness.</p><button type="button" class="btn" data-say="I want to adopt a mom">I want to give</button></div>
+  </div>
+  <p id="copied" role="status"></p>
+</section>
 
-  <section>
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>Open the chat.</strong> Tap the chat button in the bottom-right corner of this page.</li>
-      <li><strong>Pick your role.</strong> Tell us if you want to be adopted or adopt a mom.</li>
-      <li><strong>Answer a few questions.</strong> It's a short intake so we can find a good fit.</li>
-      <li><strong>Get linked up.</strong> We'll connect you with someone who has signed up for the other role.</li>
-    </ol>
-  </section>
+<section id="map">
+  <h2>Moms are everywhere</h2>
+  <p class="sub">From Maine to Hawaii, every state has moms who deserve a thank-you. Wherever you are, you're welcome to sign up.</p>
+  <div class="map"><svg viewBox="0 0 610 442" role="img" aria-label="Map of all 50 states, each marked with a heart"><g transform="translate(560 0)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">ME</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(0 56)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">AK</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(280 56)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">WI</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(504 56)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">VT</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(560 56)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NH</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(0 112)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">WA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(56 112)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">ID</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(112 112)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MT</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(168 112)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">ND</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(224 112)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MN</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(280 112)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">IL</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(336 112)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MI</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(448 112)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NY</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(504 112)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(0 168)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">OR</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(56 168)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NV</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(112 168)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">WY</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(168 168)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">SD</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(224 168)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">IA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(280 168)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">IN</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(336 168)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">OH</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(392 168)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">PA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(448 168)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NJ</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(504 168)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">CT</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(560 168)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">RI</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(0 224)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">CA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(56 224)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">UT</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(112 224)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">CO</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(168 224)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NE</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(224 224)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MO</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(280 224)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">KY</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(336 224)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">WV</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(392 224)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">VA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(448 224)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MD</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(504 224)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">DE</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(56 280)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">AZ</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(112 280)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NM</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(168 280)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">KS</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(224 280)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">AR</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(280 280)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">TN</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(336 280)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">NC</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(392 280)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">SC</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(168 336)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">OK</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(224 336)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">LA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(280 336)"><rect width="50" height="50" rx="10" fill="#b98a2e"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MS</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(336 336)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">AL</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(392 336)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">GA</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(0 392)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">HI</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(168 392)"><rect width="50" height="50" rx="10" fill="#1f4d3a"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">TX</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g><g transform="translate(448 392)"><rect width="50" height="50" rx="10" fill="#9e2b32"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">FL</text><path d="M25 43c-12-7-8-15-3-13q2 1 3 3 1-2 3-3c5-2 9 6-3 13z" fill="#fff"/></g></svg></div>
+</section>
 
-  <section>
-    <h2>What we'll ask</h2>
-    <ul class="box">
-      <li>Your first name and the best way to reach you</li>
-      <li>Your city or general area</li>
-      <li><em>Moms:</em> what would make you feel appreciated, and a few of your favorite things</li>
-      <li><em>Adopters:</em> what you'd like to give and your rough budget</li>
-      <li>Anything we should know, such as allergies or delivery preferences</li>
-    </ul>
-  </section>
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li class="card"><h3>Open the chat</h3>Tap the button in the bottom-right corner.</li>
+    <li class="card"><h3>Pick your role</h3>Be adopted, or adopt a mom.</li>
+    <li class="card"><h3>Answer a few questions</h3>A short intake helps us find a good fit.</li>
+    <li class="card"><h3>Get linked up</h3>We connect you with someone signed up for the other role.</li>
+  </ol>
+</section>
 
-  <section>
-    <h2>Keeping it kind and safe</h2>
-    <ul class="box">
-      <li>You must be 18 or older to sign up.</li>
-      <li>Please don't share your home address, bank or card details in the chat.</li>
-      <li>No one should ever be asked to send money.</li>
-      <li>Matches depend on who has signed up, so timing can vary. Kindness after December 25 still counts.</li>
-    </ul>
-  </section>
+<section id="why">
+  <h2>What we ask, and why</h2>
+  <p class="sub">A few details help a gift feel personal and keep it safe.</p>
+  <div class="grid">
+    <div class="card"><h3>👋 Name and contact</h3><p>So we can tell you about your match.</p></div>
+    <div class="card"><h3>📍 City or area</h3><p>So we know whether a drop-off is realistic or something mailed or digital fits better.</p></div>
+    <div class="card"><h3>🥜 Allergies and sensitivities</h3><p>Treats, meals, candles, lotions and flowers can cause reactions. Telling us about food, scent or pet allergies helps your gift be one you can enjoy.</p></div>
+    <div class="card"><h3>⭐ Favorite things</h3><p>A favorite coffee, color or hobby turns a generic present into a thoughtful one.</p></div>
+    <div class="card"><h3>💵 Rough budget</h3><p>So adopters are matched with something they can comfortably do. Small is welcome.</p></div>
+    <div class="card"><h3>📦 Delivery preferences</h3><p>So a gift arrives in a way you're comfortable with. Please keep your home address out of the chat.</p></div>
+  </div>
+</section>
 
-  <section class="cta">
-    <h2>Ready to make a mom's day?</h2>
-    <p>Tap the chat button in the bottom-right corner to get started.</p>
-  </section>
+<section id="faq">
+  <h2>Good to know</h2>
+  <details><summary>Who can sign up?</summary><p>Anyone 18 or older.</p></details>
+  <details><summary>Will I ever be asked for money?</summary><p>No one should ever ask you to send money. Don't share bank or card details.</p></details>
+  <details><summary>Will I be matched before Christmas?</summary><p>It depends on who has signed up. Kindness after December 25 still counts.</p></details>
+  <details><summary>Do I have to share my allergies?</summary><p>Share only what you're comfortable with. If you skip it, avoid assuming a food or scented gift has been checked.</p></details>
+</section>
+
+<div class="cta"><h2>Ready to make a mom's day?</h2><p>Tap the chat button in the bottom-right corner to get started.</p></div>
 </main>
 
 <footer>Made with love for the moms who make Christmas happen.</footer>
 
-<!-- Chat widget (bottom-right). Keep this just before </body>. -->
+<script>
+document.querySelectorAll('[data-say]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-say'), out = document.getElementById('copied');
+    var fail = function () { out.textContent = 'Type "' + t + '" in the chat.'; };
+    if (!navigator.clipboard) return fail();
+    navigator.clipboard.writeText(t).then(function () {
+      out.textContent = 'Copied "' + t + '". Now open the chat and paste it.';
+    }, fail);
+  });
+});
+</script>
+
+<!-- Chat widget position: lower right -->
+<style>
+  #poly-ai-chat { position:fixed !important; top:auto !important; left:auto !important; right:1rem !important; bottom:1rem !important; z-index:2147483647; }
+</style>
+<!-- Chat widget. Keep this just before </body>. -->
 <script src="https://messaging.us-1.poly.ai/widget/74AoFKboWfIk4yA0aBWgDjJf054chsDrrbH_9A8GycA.js"></script>
 </body>
 </html>
